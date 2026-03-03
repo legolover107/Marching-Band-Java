@@ -93,9 +93,7 @@ public class InteractiveMarchingBandMaker {
                         System.out.print("Out of bounds. Try again:\t");
                         i = Integer.parseInt(scan.nextLine());
                     }
-                    System.out.println("Please enter the new coordinate with the format \"x, y\".");
-                    String newCoord = scan.nextLine();
-                    tempMarcher.editCoordinate(i, toIntArray(newCoord));
+                    tempMarcher.editCoordinate(i, makeCoord());
                 } else if (input.equals("r")) {
                     System.out.print("Please enter the index of the coordinate you would like to remove:\t");
                     int i = Integer.parseInt(scan.nextLine());
