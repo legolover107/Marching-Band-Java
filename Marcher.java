@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+/*import java.util.ArrayList;
 
 public class Marcher {
         
@@ -7,12 +7,12 @@ public class Marcher {
     private CoordinateEvaluator coordEval = new CoordinateEvaluator();
     /**
      * Constructs a Marcher with no name or coordinates
-     */
+     * /
     public Marcher() {}
     /**
      * constructs a Marcher with specified name
      * @param name the marchers name to be displayed
-     */
+     * /
     public Marcher(String name) {
         displayName = name;
     }
@@ -78,4 +78,36 @@ public class Marcher {
         return coords;
     }
 
+}*/
+
+import java.util.ArrayList;
+
+public class Marcher {
+    private String marcherName;
+    private ArrayList<int[]> sets;
+
+    public Marcher(String marcherName) {
+        this.marcherName = marcherName;
+        sets = new ArrayList<>();
+    }
+
+    public void addSet(int[] newSet) {
+        sets.add(newSet);
+    }
+
+    public int[] getSet(int n) {
+        return sets.get(n);
+    }
+
+    public boolean changeSet(int n, int[] newSet) {
+        if (n <= sets.size()) {
+            return false;
+        }
+        sets.set(n, newSet);
+        return true;
+    }
+
+    public String toString() {
+        return marcherName;
+    }
 }
